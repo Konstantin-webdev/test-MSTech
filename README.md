@@ -1,50 +1,40 @@
-# Welcome to your Expo app 👋
+📌 О проекте
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Приложение React Native на Expo с реализацией воронки подписки: онбординг → paywall → главный экран. Статус подписки сохраняется между запусками.
 
-## Get started
+🏗 Архитектура
 
-1. Install dependencies
+Приложение построено на Expo Router с файловая навигацией. Это современный подход в экосистеме Expo, который позволяет уменьшить количество бойлерплейта.
+Основные принципы:
+Разделение ответственности: UI-компоненты вынесены в src/components, бизнес-логика в src/context
+Глобальное состояние: SubscriptionContext управляет статусом подписки и доступен на всех экранах
+Безопасное хранение: expo-secure-store вместо AsyncStorage для хранения статуса подписки (шифрование через Keychain/Keystore)
+TypeScript: Полная типизация всех компонентов и навигации
 
-   ```bash
-   npm install
-   ```
+Почему такая структура:
+Папка app/ — это стандарт Expo Router, файлы автоматически становятся экранами
+Папка src/ — содержит переиспользуемую логику, которую можно тестировать отдельно
+Минимум вложенности — легко ориентироваться новому разработчику
 
-2. Start the app
+Использование AI в разработке
 
-   ```bash
-   npx expo start
-   ```
+Нейросеть использовалась на каждом этапе разработки:
+Генерация бойлерплейта — структура контекста, настройка хуков
+Верстка компонентов — стили для карточек тарифов и кнопок
+Рефакторинг — оптимизация кода после первого прохода
+Поиск ошибок — копирование логов в чат для быстрого исправления
+Документация — помощь в написании этого README
+Мой подход: AI генерирует код → я анализирую → вношу правки → тестирую → коммичу.
 
-In the output, you'll find options to open the app in a
+Что можно улучшить при большем времени
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Реальный биллинг — интеграция RevenueCat или нативных IAP (Apple/Google)
+Аналитика — Firebase Analytics для трекинга конверсии на каждом этапе воронки
+А/Б тесты — тестирование разных цен, текстов и дизайна paywall
+Юнит-тесты — Jest + React Native Testing Library для критической логики
+E2E тесты — Detox для автоматизации сценариев покупки
+Биометрия — FaceID/TouchID для восстановления доступа к подписке
+Локализация — i18n для поддержки нескольких языков
+Тёмная тема — полная поддержка системной темы
+Серверная валидация — проверка статуса подписки на бэкенде, а не только локально
+Обработка ошибок — более детальная обработка неудачных покупок и восстановления
